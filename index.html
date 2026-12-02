@@ -554,7 +554,7 @@ a.btnlink{display:inline-block;font-family:var(--body);font-weight:800;font-size
 (function(){
 'use strict';
 /* ---------- Burrowbrook: namespace, pixel toolkit, sprites ---------- */
-var BB={VER:'0.983',VERNAME:'v0.983 Alpha',SAVE_V:10,MAP:96,MAP0:64,CO:12,CORE:40};
+var BB={VER:'0.984',VERNAME:'v0.984 Alpha',SAVE_V:10,MAP:96,MAP0:64,CO:12,CORE:40};
 BB.rng=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
 
 BB.Pix=(function(){
@@ -4092,6 +4092,7 @@ BB.NEWS['0.48']=['What\'s new now lists every update from the last 7 days, group
 BB.NEWS['0.49']=['A proper tutorial for new villages: the owl shows you one step at a time, a gold arrow points at exactly what to tap, and each step ticks itself off when you do it.','It never locks the screen, you can skip it, and Menu has Replay tutorial for villages you already have.','New building: the Schoolhouse (Fun, Village). The first fun building you can get, for homes within 6 tiles. New decoration: the Chalkboard.'];
 BB.NEWS['0.5']=['Home & Heart. The biggest update yet.','You: make your own character (17 animals), build your own house for free, and wander the village. Friends greet you and talk with you.','Village projects: five landmarks to save up for (Grand bridge, Clock tower, Botanic garden, Observatory, Harbour), built a stage at a time from the Town hall.','A travelling trader each season with 16 rare decorations. Roof colours for homes, styles for five more buildings, and golden decorations.','A living village: weather, dark nights with glowing windows, visitors at the Inn, letters at the Post office, and residents who sit, fish, dance and queue.','Three ways to play (Cosy, Classic, Challenge) and a village rating out of 5 stars.','New: squirrels, deer and owlets; 8 buildings (Your house, Inn, Post office, Tea room, Sawmill, Chicken coop, Treehouse, Ice rink); 12 decorations; 8 stories; 2 grand festivals.','Menu: Village album, Statistics and a Postcard button. Build bar: Find and favourites. Tap anything for Place another; fill a line of path or fence by tapping both ends.','Your villages from older versions carry on as they were. You will be asked who you are the first time.'];
 BB.NEWS['0.51']=['Stories take turns now: the last 8 you were told sit out, so the same one no longer keeps coming round.','Your check-ins, notes and tester name now travel inside your save code, so they come back with your village if your browser forgets everything.','Two new owl tips: Undo, and giving a home its own style.'];
+BB.NEWS['0.984']=['Fixed: on iPhones, after using Find, tapping another tab could leave the build bar empty until you pressed Remove. Thanks to our tester who spotted it!'];
 BB.NEWS['0.983']=['The credits now thank our testers without naming anyone. Every idea, report and bug you found is in the game somewhere.'];
 BB.NEWS['0.982']=['New version ready: when a new version is out, a button tells you. Tap it to update (your village is saved first).','On the game\'s page you\'re asked your name once, so Connor knows whose village is whose.','If something goes wrong, Connor hears about it straight away.','The old link now just points to the new page, so nobody plays there by mistake. Copy your save code there to bring your village over.'];
 BB.NEWS['0.981']=['Food comes first: when food runs short, empty Veg patches and Fishing huts now take a worker from another job (never your last Woodshed worker). Before, they stayed empty if everyone already had a job, however many you built. Thanks to our tester who spotted it!','The owl now says when nobody is free to work your food buildings, instead of telling you to build more.','The first automatic report waits until you have played for 3 minutes.'];
@@ -4255,6 +4256,7 @@ BB.MG_SAY={
 };
 /* every patch, newest first: version, the day it came out, a short title. What's new shows the last 7 days of these. Add a line here with every patch. */
 BB.PATCHES=[
+  {v:'0.984',d:'2026-12-01',t:'Find fix'},
   {v:'0.983',d:'2026-12-01',t:'Credits'},
   {v:'0.982',d:'2026-11-29',t:'Online tidy'},
   {v:'0.981',d:'2026-11-29',t:'Food first'},
@@ -9242,7 +9244,7 @@ BB.fb=(function(){
     try{var c7=G.c97||{},ev7=c7.evDone||{};out.push('beyond the brook: chronicle chapter '+(c7.ch||0)+(c7.st===3?' done':(c7.st===2?' (build the '+((BB.CHRON[c7.ch-1]||{}).b||'')+')':''))+', '+(c7.doneN||0)+'/12 finished, opened '+((st.scr&&st.scr.chronicle)||0)+'x | big events '+Object.keys(ev7).map(function(k){return k+' '+ev7[k];}).join(', ')+(st.evAuto?' (left '+st.evAuto+')':'')+' | shows '+(c7.shows||0)+((c7.ros||[]).length?' (places '+c7.ros.map(function(x){return x.place;}).join(',')+')':'')+' | travellers met '+(c7.travMet||0)+' of '+(st.travVisits||0)+', stories done '+((c7.travDone||[]).length));
       out.push('homes and hill: knocks '+(st.knocks||0)+' ('+Object.keys(c7.knocked||{}).length+' homes), asked '+(st.furnAsks||0)+' gave '+(c7.gifts||0)+', judged '+(c7.proudN||0)+' of '+(st.proudAsks||0)+' | collections '+Object.keys(c7.col||{}).length+'/64, sets '+(st.colSets||0)+' | over the hill '+(G.v2?('yes, '+(c7.v2res||0)+' residents, here '+(G.v2.here?'now':'no')):'no')+', visits '+(st.switches||0)+', carts '+(c7.carts||0)+', moved '+(st.movedOver||0)+' | tools: area moves '+(st.selMoves||0)+', area patterns '+(st.areaPats||0)+', ground paint '+(st.groundPaint||0)+', dug '+(st.dug||0)+', filled '+(st.filled97||0)+' | tellings new '+(st.verNew||0)+' repeat '+(st.verRepeat||0));}catch(e){out.push('v0.97 lines: '+e.message);}
     /* v0.98: Settle In */
-    try{var lg=G.leg||{},STg=BB.store.settings||{},CL=BB.cloud;out.push('settle in: post box '+(st.posted||0)+' waited, opened '+((st.scr&&st.scr['village life'])||0)+'x, quiet mode '+(STg.quiet?'on':'off')+' | '+(G.fresh98?'fresh v0.98 village':'older village')+' | legendary stars '+(lg.s||0)+'/5, league '+((BB.LEAGUES||[])[lg.league||0]||'Village')+', challenge years won '+(lg.chalWon||0)+(lg.chal?' (doing '+lg.chal.k+')':'')+', wonders '+(S.wondersBuilt?S.wondersBuilt():0)+' | choices remembered '+Object.keys(G.evPick||{}).length+' | food first '+(st.foodFirst||0)+' | online '+(CL&&CL.live&&CL.live()?'yes':'no')+(CL&&CL.st?', saves '+(CL.st.saves||0)+', reports '+(CL.st.reps||0)+(CL.st.fails?', fails '+CL.st.fails:''):''));}catch(e){out.push('v0.98 lines: '+e.message);}
+    try{var lg=G.leg||{},STg=BB.store.settings||{},CL=BB.cloud;out.push('settle in: post box '+(st.posted||0)+' waited, opened '+((st.scr&&st.scr['village life'])||0)+'x, quiet mode '+(STg.quiet?'on':'off')+' | '+(G.fresh98?'fresh v0.98 village':'older village')+' | legendary stars '+(lg.s||0)+'/5, league '+((BB.LEAGUES||[])[lg.league||0]||'Village')+', challenge years won '+(lg.chalWon||0)+(lg.chal?' (doing '+lg.chal.k+')':'')+', wonders '+(S.wondersBuilt?S.wondersBuilt():0)+' | choices remembered '+Object.keys(G.evPick||{}).length+' | food first '+(st.foodFirst||0)+' | tabs pressed after Find '+(st.afterFind||0)+' | online '+(CL&&CL.live&&CL.live()?'yes':'no')+(CL&&CL.st?', saves '+(CL.st.saves||0)+', reports '+(CL.st.reps||0)+(CL.st.fails?', fails '+CL.st.fails:''):''));}catch(e){out.push('v0.98 lines: '+e.message);}
     var tch=st.touch||{},tk=Object.keys(tch);out.push('touch: '+(tk.length?tk.map(function(k){return k+' '+tch[k];}).join(', '):'none')+'; buzz '+(typeof navigator.vibrate==='function'?(BB.audio.buzzOn?'on':'off'):'n/a'));
     var nbk=Object.keys(G.nb||{});if(nbk.length||(st.scr&&st.scr.notebook)){out.push('notebook: '+nbk.length+'/'+(BB.NB_COUNT||20)+(nbk.length?' ('+nbk.join(', ')+')':'')+', opened '+((st.scr&&st.scr.notebook)||0)+'x, show me '+(st.nbShow||0));}
     var sk=Object.keys(st.spent||{});if(sk.length){out.push('acorns: earned '+(st.earned||0)+' | spent '+sk.sort(function(a,b){return st.spent[b]-st.spent[a];}).map(function(k){return k+' '+st.spent[k];}).join(', '));}
@@ -11422,6 +11424,25 @@ BB.ui=(function(){
   (function(){var t0=showTitle;showTitle=function(){t0.apply(this,arguments);try{if(!C98.moved()){return;}var mv=document.getElementById('moved98');if(!mv){return;}
       var box=mv.parentNode;[].slice.call(box.children).forEach(function(c){if(c!==mv){c.hidden=true;}});
       el('p','moved98note','This old link no longer plays the game. Everything carries on at the new page.',mv);}catch(e){}};})();
+  /* ---------- v0.984: leaving Find on iPhones (Malika, 1 Dec) ----------
+     After a search, tapping a tab did nothing that she could see until she pressed Remove. The taps reached the game (her save
+     records every tab), so Safari wasn't redrawing the item list while the keyboard closed. Now, when you leave Find: the box lets
+     go first, the list and the tab row scroll back to the start, and the list is drawn again (and forced to repaint) once the
+     keyboard has gone. */
+  var FIND984=0;
+  function repaint984(){try{if(!E.items){return;}E.items.style.transform='translateZ(0)';void E.items.offsetHeight;E.items.style.transform='';}catch(e){}}
+  function settle984(){FIND984=0;if(tab==='find'||!inGame){return;}renderItems0984();E.items.scrollLeft=0;repaint984();showTab984();}
+  function showTab984(){try{var b=E.tabs[tab.indexOf('cat:')===0?'groups':tab];if(!b||!b.parentNode){return;}var row=b.parentNode,l=b.offsetLeft,r=l+b.offsetWidth;
+      if(l<row.scrollLeft||r>row.scrollLeft+row.clientWidth){row.scrollLeft=Math.max(0,l-12);}}catch(e){}}
+  var renderItems0984=renderItems;
+  renderItems=function(){
+    var leaving=findTab==='find'&&tab!=='find',typing=document.activeElement===E.findIn;
+    if(leaving&&typing){try{E.findIn.blur();}catch(e){}}
+    renderItems0984.apply(this,arguments);
+    if(leaving){var G=S.G;if(G&&G.stats&&G.name!=='~demo'){G.stats.afterFind=(G.stats.afterFind||0)+1;}
+      E.items.scrollLeft=0;showTab984();repaint984();
+      if(typing){clearTimeout(FIND984);FIND984=setTimeout(settle984,350);}}};
+  if(typeof window!=='undefined'&&window.visualViewport){window.visualViewport.addEventListener('resize',function(){if(FIND984&&tab!=='find'){clearTimeout(FIND984);FIND984=setTimeout(settle984,60);}});}
   /* ---------- input: mouse, touch, pen ---------- */
   var mouse={x:0,y:0,last:''};
   function count(){return Object.keys(ptrs).length;}
