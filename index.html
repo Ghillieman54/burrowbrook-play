@@ -542,6 +542,9 @@ a.btnlink{display:inline-block;font-family:var(--body);font-weight:800;font-size
 .chalgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.35rem}.chalgrid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;font-size:.85rem}.chalgrid button span{font-weight:400;font-size:.8rem}
 .grp98{display:flex;flex-wrap:nowrap;gap:.3rem;align-items:center;padding:0 .3rem}.grp98 button{white-space:nowrap;font-size:.85rem}.grp98 button.on{outline:2px solid var(--sun)}
 #moved98code{width:100%;height:5rem;font-size:12px;box-sizing:border-box}
+/* v0.985 */
+textarea.keybox{height:auto!important;min-height:0!important;font-size:1.25rem!important;letter-spacing:.06em;text-align:center;font-weight:700;white-space:nowrap;overflow:hidden;resize:none}
+ol.a2hs{margin:.4rem 0 .6rem 1.2rem;padding:0}ol.a2hs li{margin:.25rem 0}
 /* v0.982 */
 .upd982{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 7.2rem);z-index:60;background:#f2c14e;color:#3b2a1a;border:3px solid #5a3e24;border-radius:14px;padding:.55rem .9rem;font:inherit;font-size:1rem;box-shadow:0 4px 0 #5a3e24;max-width:92vw}.upd982 b{font-weight:800}
 .moved98note{font-size:.85rem;opacity:.85;margin:.5rem 0 0}
@@ -554,7 +557,7 @@ a.btnlink{display:inline-block;font-family:var(--body);font-weight:800;font-size
 (function(){
 'use strict';
 /* ---------- Burrowbrook: namespace, pixel toolkit, sprites ---------- */
-var BB={VER:'0.984',VERNAME:'v0.984 Alpha',SAVE_V:10,MAP:96,MAP0:64,CO:12,CORE:40};
+var BB={VER:'0.985',VERNAME:'v0.985 Alpha',SAVE_V:10,MAP:96,MAP0:64,CO:12,CORE:40};
 BB.rng=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
 
 BB.Pix=(function(){
@@ -4092,6 +4095,7 @@ BB.NEWS['0.48']=['What\'s new now lists every update from the last 7 days, group
 BB.NEWS['0.49']=['A proper tutorial for new villages: the owl shows you one step at a time, a gold arrow points at exactly what to tap, and each step ticks itself off when you do it.','It never locks the screen, you can skip it, and Menu has Replay tutorial for villages you already have.','New building: the Schoolhouse (Fun, Village). The first fun building you can get, for homes within 6 tiles. New decoration: the Chalkboard.'];
 BB.NEWS['0.5']=['Home & Heart. The biggest update yet.','You: make your own character (17 animals), build your own house for free, and wander the village. Friends greet you and talk with you.','Village projects: five landmarks to save up for (Grand bridge, Clock tower, Botanic garden, Observatory, Harbour), built a stage at a time from the Town hall.','A travelling trader each season with 16 rare decorations. Roof colours for homes, styles for five more buildings, and golden decorations.','A living village: weather, dark nights with glowing windows, visitors at the Inn, letters at the Post office, and residents who sit, fish, dance and queue.','Three ways to play (Cosy, Classic, Challenge) and a village rating out of 5 stars.','New: squirrels, deer and owlets; 8 buildings (Your house, Inn, Post office, Tea room, Sawmill, Chicken coop, Treehouse, Ice rink); 12 decorations; 8 stories; 2 grand festivals.','Menu: Village album, Statistics and a Postcard button. Build bar: Find and favourites. Tap anything for Place another; fill a line of path or fence by tapping both ends.','Your villages from older versions carry on as they were. You will be asked who you are the first time.'];
 BB.NEWS['0.51']=['Stories take turns now: the last 8 you were told sit out, so the same one no longer keeps coming round.','Your check-ins, notes and tester name now travel inside your save code, so they come back with your village if your browser forgets everything.','Two new owl tips: Undo, and giving a home its own style.'];
+BB.NEWS['0.985']=['Short save codes: on this page, Copy save code now gives a short 20-letter key. Paste it into Paste a save code on any phone or computer to carry on. The long code is still there as Copy full backup.','Your village keeps its own key, so it always finds its online save, even if the browser forgets things.','On iPhone and iPad, the game asks once if you\'d like it on your home screen, where Safari keeps your village safe.'];
 BB.NEWS['0.984']=['Fixed: on iPhones, after using Find, tapping another tab could leave the build bar empty until you pressed Remove. Thanks to our tester who spotted it!'];
 BB.NEWS['0.983']=['The credits now thank our testers without naming anyone. Every idea, report and bug you found is in the game somewhere.'];
 BB.NEWS['0.982']=['New version ready: when a new version is out, a button tells you. Tap it to update (your village is saved first).','On the game\'s page you\'re asked your name once, so Connor knows whose village is whose.','If something goes wrong, Connor hears about it straight away.','The old link now just points to the new page, so nobody plays there by mistake. Copy your save code there to bring your village over.'];
@@ -4256,6 +4260,7 @@ BB.MG_SAY={
 };
 /* every patch, newest first: version, the day it came out, a short title. What's new shows the last 7 days of these. Add a line here with every patch. */
 BB.PATCHES=[
+  {v:'0.985',d:'2026-12-02',t:'Short save codes'},
   {v:'0.984',d:'2026-12-01',t:'Find fix'},
   {v:'0.983',d:'2026-12-01',t:'Credits'},
   {v:'0.982',d:'2026-11-29',t:'Online tidy'},
@@ -9303,8 +9308,13 @@ BB.cloud=(function(){
   function isKey(k){k=clean(k);return k.length===20&&k.split('').every(function(c){return ABC.indexOf(c)>=0;});}
   function fmt(k){return (clean(k).match(/.{1,4}/g)||[]).join('-');}
   /* the key lives in this browser and travels in the save code, so a pasted code keeps saving to the same place */
-  function key(){var k=lsGet(KK),G=S.G;if(!isKey(k)){k=(G&&isKey(G.cloudKey))?G.cloudKey:newKey();lsSet(KK,k);}
-    if(G&&G.name!=='~demo'&&!G.visiting&&G.cloudKey!==k){G.cloudKey=k;}return k;}
+  /* v0.985: the key goes with the village. A village that carries a key always uses it (Safari can wipe the browser's copy of
+     the key while the village comes back from the second copy; Malika, 1 Dec). A village without one gets a new key of its own,
+     so it never takes over another village's online save. The title page's demo village never makes a key. */
+  function key(){var k=lsGet(KK),G=S.G,real=G&&G.name!=='~demo'&&!G.visiting;
+    if(real&&isKey(G.cloudKey)){if(k!==G.cloudKey){lsSet(KK,G.cloudKey);}return G.cloudKey;}
+    if(real){var nk=newKey();G.cloudKey=nk;lsSet(KK,nk);return nk;}
+    return isKey(k)?k:'';}
   function setKey(k){if(isKey(k)){lsSet(KK,clean(k));if(S.G&&S.G.name!=='~demo'){S.G.cloudKey=clean(k);}}}
   function token(k){return 'burrowbrook-key-'+clean(k||key());}
   function rpc(fn,body,cb){if(!home()){if(cb){cb(new Error('off'));}return;}
@@ -9319,7 +9329,7 @@ BB.cloud=(function(){
     try{data=JSON.stringify({t:Date.now(),name:G.name,res:G.res.length,ver:BB.VER,code:ST.exportCode()});}catch(e){st.busy=false;return;}
     rpc('save_put',{p_token:token(k),p_name:String(G.name).slice(0,60),p_version:BB.VER,p_data:data},function(e){st.busy=false;if(!e){st.last=Date.now();st.saves++;}if(cb){cb(e);}});}
   /* what is saved online under a key (null if nothing) */
-  function peek(k,cb){if(!home()){cb(null);return;}rpc('save_get',{p_token:token(k||key())},function(e,d){if(e||!d){cb(null);return;}try{var o=JSON.parse(d);cb(o&&o.code?o:null);}catch(x){cb(null);}});}
+  function peek(k,cb){if(!home()||!(k||key())){cb(null);return;}rpc('save_get',{p_token:token(k||key())},function(e,d){if(e||!d){cb(null);return;}try{var o=JSON.parse(d);cb(o&&o.code?o:null);}catch(x){cb(null);}});}
   function restore(o,k){ST.importCode(o.code);if(k){setKey(k);}else{key();}st.playAt=S.G.playSec||0;}
   /* reports send themselves: soon after a check-in or note, every half hour of play, and when the page is hidden */
   function repPlay(){var v=+(lsGet(KR)||NaN);return isNaN(v)?-1e9:v;}
@@ -11443,6 +11453,33 @@ BB.ui=(function(){
       E.items.scrollLeft=0;showTab984();repaint984();
       if(typing){clearTimeout(FIND984);FIND984=setTimeout(settle984,350);}}};
   if(typeof window!=='undefined'&&window.visualViewport){window.visualViewport.addEventListener('resize',function(){if(FIND984&&tab!=='find'){clearTimeout(FIND984);FIND984=setTimeout(settle984,60);}});}
+  /* ---------- v0.985: short save codes and iPhone home screen ----------
+     On the game's own page, once the village has saved online, "Copy save code" gives the 20-letter village key (paste it into
+     Paste a save code on any phone or computer). The long code is still there as "Copy full backup", for when the save server
+     can't be reached. iPhone and iPad players are asked once to add the game to their home screen, where Safari doesn't wipe it. */
+  var exportDlg0985=exportDlg;
+  exportDlg=function(auto){
+    var k=C98.home()&&C98.live()?C98.key():'';
+    if(!k){return exportDlg0985.apply(this,arguments);}
+    var m=openModal();el('h2','','Your save code',m);
+    el('p','','Your village is saved online. This short code is its key. On any phone or computer, open the game, tap Paste a save code and type or paste it in.',m);
+    var code=C98.fmt(k),done=function(){ST.markBackup();},cb=copyBox(m,code,'Keep it somewhere safe, like a note on your phone. Anyone with it can open your village.',done);
+    cb.ta.id='copykey';cb.ta.rows=1;cb.ta.classList.add('keybox');
+    var r=el('div','btns',null,m);btn('Copy full backup',function(){exportDlg0985(true);},r).id='fullbackup';
+    el('p','fine','The full backup is a long code with your whole village in it. You only need it if the online save is down.',m);
+    if(auto===true){copyText(code,cb.ta,cb.n,done);}};
+  /* Add to Home Screen, asked once on iPhones and iPads (Safari only, not already a home-screen app) */
+  function ios985(){var ua=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);}
+  function standalone985(){try{return !!(window.navigator.standalone||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches));}catch(e){return false;}}
+  function homeAsk985(){
+    if(!inGame||!S.G||S.G.name==='~demo'||!C98.home()||!ios985()||standalone985()||S.G.a2hs985){return;}
+    if((S.G.playSec||0)<300||tutOn()||!E.shade.hidden||(tool&&tool.mode&&tool.mode!=='select')){return;}
+    S.G.a2hs985=1;var m=openModal();el('h2','','Keep Burrowbrook on your home screen',m);
+    el('p','','Safari on iPhone and iPad can clear a website\'s saves. As an app on your home screen, your village is kept safe. It only takes a moment:',m);
+    var ol=el('ol','a2hs',null,m);['Copy your village key below.','Tap the Share button at the bottom of Safari (the square with an arrow), then Add to Home Screen, then Add.','Open the new Burrowbrook icon, tap Paste a save code and paste your key. Your village carries on from there.'].forEach(function(t){el('li','',t,ol);});
+    try{C98.save(true);}catch(e){}var k=C98.fmt(C98.key()),cb=copyBox(m,k,'Your village key. Keep it in a note too: it opens your village on any phone.',function(){ST.markBackup();});cb.ta.id='a2hskey';cb.ta.rows=1;cb.ta.classList.add('keybox');
+    var r=el('div','btns',null,m);btn('Later',closeModal,r).id='a2hsok';}
+  if(typeof window!=='undefined'&&window.addEventListener){setInterval(function(){try{homeAsk985();}catch(e){}},7000);}
   /* ---------- input: mouse, touch, pen ---------- */
   var mouse={x:0,y:0,last:''};
   function count(){return Object.keys(ptrs).length;}
@@ -11610,7 +11647,7 @@ BB.ui=(function(){
     S.on('arrive',function(){if(!inGame){return;}var n=S.G.res.length;if(n===1){showTip('first');}else if(n===3){showTip('more');}refreshPanel();});
   }
   return {build:build,hooks:hooks,frame:frame,showTitle:showTitle,toast:toast,get inGame(){return inGame;},get compact(){return compact;},
-    /* test helpers */ _credits:function(){creditsDlg();},_tcard:function(){testerDlg();},_askName982:function(){askName982();},_upd982:function(){UPDT982=0;updCheck982();},_life98:function(){lifeDlg();},_leg98:function(){legDlg();},_post98:function(k,t){post98(k,t,function(){toast(t,'good');});hud();},_calmOK:function(){return calmOK();},_busy98:function(){return busy98();},_popReset:function(){CALM98=-1e9;},_postN:function(){return postLive().length;},_autoEv:function(){autoEvent98();},_love98:function(t,g){return love98(t,g);},_title:function(){showTitle();},_homeDlg:function(id){homeDlg97(id);},_mgPlay:function(k){mgPlay(k,null);},_overDlg:function(){overDlg();},_foundDlg:function(){foundDlg();},_bigEv:function(){return bigEvDlg();},_showDlg:function(){return showDlg();},_travDlg:function(){return travDlg();},_fabs97:function(){fabs97();},_album97:function(t){albumDlg(t);},_journal:function(n){journalDlg(n);},_mystPopup:function(){return mystPopup();},_mystToast:function(){mystToast();},_bdayDlg:function(){return bdayDlg();},_bdaySet:function(){bdaySetDlg();},_benchDlg:function(id){benchDlg(id);},_album:function(t){albumDlg(t);},_showObj:function(id){showObj(id);},_showRes:function(id){showRes(id);},_showMe:function(){showMe();},_after95:function(){after95();},_juice:function(){return juiceStats;},_showLand:showLand,_mapDlg:mapDlg,_worldTap:function(x,y,t){mouse.x=x;mouse.y=y;clickSelect(!!t);},_openMenu:function(t){openMenu(t);},_lineRemove:function(a,b){return lineRemove(a,b);},_bellDay:function(){return bellDay;},_hintTick:function(f){return hintTick(f);},_afterPlaceTest:function(o,k,t){hintPlaced(k||'d',t||(o&&o.t),o);},_hintRemovedTest:function(o){hintRemoved(o);},_failTest:function(w){hintFail(w);},_hintWant:function(k){hintWant(k);},_hintCtx:function(){return hintCtx;},_hintQ:function(){return hintQ.slice();},_nbCheck:function(q){return nbCheck(q,1);},_nbView:function(){return nbView();},_notebook:function(){notebookDlg();},_newDots:function(){newDots();return hintCtx.dots;},_closePanel:function(){closePanel();},_comfort:function(){applyComfort();layout();},_showCat:function(c){showCat(c);},_place:function(k,t){placeDlg(k,t);},_calendar:function(){calendarDlg();},_mapPreview:function(cv,m){mapPreview(cv,m);},_start:function(name,seed,map){S.newGame(seed||4242,name||'Testbrook',map);ST.openLog();enterGame(true);},_startTut:function(name,seed){S.newGame(seed||4242,name||'Testbrook');S.G.tut={s:0,replay:0,t0:0};ST.openLog();enterGame(true);},_tutOff:function(v){tutNo=v!==false;},_meDlg:meDlg,_showMe:showMe,_projDlg:projDlg,_albumDlg:albumDlg,_statsDlg:statsDlg,_postcardDlg:postcardDlg,_copyPlace:copyPlace,_canCopy:canCopy,_toggleFav:toggleFav,_tapAt:tapAt,_hud:hud,_mailDlg:mailDlg,_showVisitor:showVisitor,_traderDlg:traderDlg,_styleDlg:styleDlg,_hang:hangDlg,_giftDlg:giftDlg,_nick:nickDlg,_cheer:cheerDlg,_album:albumDlg,_laterHint:laterHint,_postcard:postcardDlg,_closeModal:closeModal,_laterArrow:laterArrow,_house:houseDlg,_houseRun:function(){return mgRun&&mgRun.house?mgRun:null;},_mgDlg:function(k){mgDlg(k);},_mgList:function(){mgListDlg();},get _mgRun(){return mgRun;},_toolNow:function(){return {mode:tool.mode,t:tool.t||''};},_meAuto:function(v){meAuto=!!v;},_tutEvent:tutEvent,_tool:setTool,_event:openEvent,_after:afterLoad,_showRes:showRes,_showObj:showObj,_menu:openMenu,_list:residentsDlg,_talk:talkDlg,_pick:pickDlg,_style:styleDlg,_land:showLand,_debug:debugDlg,_checkin:checkinDlg,_report:reportDlg};
+    /* test helpers */ _export:function(){exportDlg(true);},_homeAsk:function(){homeAsk985();},_credits:function(){creditsDlg();},_tcard:function(){testerDlg();},_askName982:function(){askName982();},_upd982:function(){UPDT982=0;updCheck982();},_life98:function(){lifeDlg();},_leg98:function(){legDlg();},_post98:function(k,t){post98(k,t,function(){toast(t,'good');});hud();},_calmOK:function(){return calmOK();},_busy98:function(){return busy98();},_popReset:function(){CALM98=-1e9;},_postN:function(){return postLive().length;},_autoEv:function(){autoEvent98();},_love98:function(t,g){return love98(t,g);},_title:function(){showTitle();},_homeDlg:function(id){homeDlg97(id);},_mgPlay:function(k){mgPlay(k,null);},_overDlg:function(){overDlg();},_foundDlg:function(){foundDlg();},_bigEv:function(){return bigEvDlg();},_showDlg:function(){return showDlg();},_travDlg:function(){return travDlg();},_fabs97:function(){fabs97();},_album97:function(t){albumDlg(t);},_journal:function(n){journalDlg(n);},_mystPopup:function(){return mystPopup();},_mystToast:function(){mystToast();},_bdayDlg:function(){return bdayDlg();},_bdaySet:function(){bdaySetDlg();},_benchDlg:function(id){benchDlg(id);},_album:function(t){albumDlg(t);},_showObj:function(id){showObj(id);},_showRes:function(id){showRes(id);},_showMe:function(){showMe();},_after95:function(){after95();},_juice:function(){return juiceStats;},_showLand:showLand,_mapDlg:mapDlg,_worldTap:function(x,y,t){mouse.x=x;mouse.y=y;clickSelect(!!t);},_openMenu:function(t){openMenu(t);},_lineRemove:function(a,b){return lineRemove(a,b);},_bellDay:function(){return bellDay;},_hintTick:function(f){return hintTick(f);},_afterPlaceTest:function(o,k,t){hintPlaced(k||'d',t||(o&&o.t),o);},_hintRemovedTest:function(o){hintRemoved(o);},_failTest:function(w){hintFail(w);},_hintWant:function(k){hintWant(k);},_hintCtx:function(){return hintCtx;},_hintQ:function(){return hintQ.slice();},_nbCheck:function(q){return nbCheck(q,1);},_nbView:function(){return nbView();},_notebook:function(){notebookDlg();},_newDots:function(){newDots();return hintCtx.dots;},_closePanel:function(){closePanel();},_comfort:function(){applyComfort();layout();},_showCat:function(c){showCat(c);},_place:function(k,t){placeDlg(k,t);},_calendar:function(){calendarDlg();},_mapPreview:function(cv,m){mapPreview(cv,m);},_start:function(name,seed,map){S.newGame(seed||4242,name||'Testbrook',map);ST.openLog();enterGame(true);},_startTut:function(name,seed){S.newGame(seed||4242,name||'Testbrook');S.G.tut={s:0,replay:0,t0:0};ST.openLog();enterGame(true);},_tutOff:function(v){tutNo=v!==false;},_meDlg:meDlg,_showMe:showMe,_projDlg:projDlg,_albumDlg:albumDlg,_statsDlg:statsDlg,_postcardDlg:postcardDlg,_copyPlace:copyPlace,_canCopy:canCopy,_toggleFav:toggleFav,_tapAt:tapAt,_hud:hud,_mailDlg:mailDlg,_showVisitor:showVisitor,_traderDlg:traderDlg,_styleDlg:styleDlg,_hang:hangDlg,_giftDlg:giftDlg,_nick:nickDlg,_cheer:cheerDlg,_album:albumDlg,_laterHint:laterHint,_postcard:postcardDlg,_closeModal:closeModal,_laterArrow:laterArrow,_house:houseDlg,_houseRun:function(){return mgRun&&mgRun.house?mgRun:null;},_mgDlg:function(k){mgDlg(k);},_mgList:function(){mgListDlg();},get _mgRun(){return mgRun;},_toolNow:function(){return {mode:tool.mode,t:tool.t||''};},_meAuto:function(v){meAuto=!!v;},_tutEvent:tutEvent,_tool:setTool,_event:openEvent,_after:afterLoad,_showRes:showRes,_showObj:showObj,_menu:openMenu,_list:residentsDlg,_talk:talkDlg,_pick:pickDlg,_style:styleDlg,_land:showLand,_debug:debugDlg,_checkin:checkinDlg,_report:reportDlg};
 })();
 /* ---------- Burrowbrook: boot ---------- */
 window.addEventListener('error',function(e){try{BB.store.err((e.message||'error')+' @'+(e.lineno||0)+':'+(e.colno||0));}catch(x){}});
